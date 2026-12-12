@@ -14,22 +14,44 @@ PICO_SDK/         PICO 官方 SDK（本地包，见下方"必须改的路径"）
 ## 环境要求
 
 - **Unity 版本：6000.5.8f1**（其他版本可能提示工程版本不兼容；升级需谨慎，会影响 XR/渲染包版本）
+- **Git LFS**（模型和部分 SDK 文件用 LFS 存储，见下一节）
 - Android 打包模块（Unity Hub 里勾选 Android Build Support + OpenJDK + SDK/NDK）
 
-## 必须改的路径（重要）
+## 从 Git 克隆（必读）
 
-`Packages/manifest.json` 里 PICO SDK 是以**本机绝对路径**引用的：
+仓库里的 `*.fbx`（51 个）以及 PICO SDK 的部分文件是 **Git LFS 指针**，不是真实二进制。
+不装 LFS 直接克隆，Unity 会导入失败、场景模型全部丢失。
 
-```json
-"com.unity.xr.picoxr": "file:D:/PICO_SDK",
+```bash
+git lfs install                       # 每台机器只需一次
+git clone <仓库地址> MRPoroject
+cd MRPoroject
+git lfs pull                          # 还原约 664 MB 的 LFS 对象
+git lfs fsck                          # 应输出 "Git LFS fsck OK"
 ```
 
-两种处理方式，任选其一：
+验证已还原（应显示真实 FBX 二进制头，而不是 `version https://git-lfs.github.com/spec/v1`）：
 
-1. 把本包里的 `PICO_SDK` 放到 `D:\PICO_SDK`（保持这个路径）；或
-2. 改成你机器上的实际路径，例如 `"file:D:/work/PICO_SDK"`。
+```bash
+head -c 20 Assets/Models/Aircraft/aircraft.fbx
+```
 
-改完保存，Unity 重新打开工程时会自动加载该包。
+> 若克隆时忘记 LFS，随时补 `git lfs pull` 后重启 Unity 即可。
+> 首次打开还需联网下载 registry 包（URP 17.5.0、XRI Toolkit 3.5.1 等）并重建
+> `Library/`（约 2.4 GB 缓存），导入耗时较长属正常，不要中断。
+
+## PICO SDK 路径（保持目录结构即可）
+
+`Packages/manifest.json` 中 PICO SDK 是**相对路径本地包**：
+
+```json
+"com.unity.xr.picoxr": "file:../PICO_SDK",
+```
+
+即 `PICO_SDK/` 必须与 `Packages/` 同级，都在工程根目录下。**克隆后不要移动或改名这个目录**，
+也不需要改 manifest；Unity 打开工程时会自动加载该包。
+
+> `Library/`、`Logs/`、`*.csproj` 等 Unity 生成物已被 `.gitignore` 排除，会自动重建，属正常。
 
 ## 打开与打包
 

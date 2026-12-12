@@ -1,0 +1,55 @@
+{
+ "groups": [
+  {
+   "name": "发动机",
+   "objects": [
+    "Meshy_D-30KP-2 Turbofan Engine_Mesh_0.002"
+   ]
+  },
+  {
+   "name": "发动机蒙皮",
+   "objects": [
+    "Mesh_0.001",
+    "Mesh_0.002",
+    "Mesh_0.003",
+    "Mesh_0.004",
+    "Mesh_0.005",
+    "Mesh_0.006",
+    "Mesh_0.007",
+    "Mesh_0.008",
+    "Mesh_0.009",
+    "Mesh_0.010",
+    "Mesh_0.011",
+    "Mesh_0.013",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.003",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.005",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.006",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.007",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.008",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.009",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.010",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.011",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.012",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.013",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.015",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.016"
+   ]
+  },
+  {
+   "name": "尾部蒙皮与钉子",
+   "objects": [
+    "Mesh_0.012",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.001",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.002",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.004",
+    "Meshy_aircraft_skin_flat_pin_Mesh_0.014"
+   ]
+  },
+  {
+   "name": "飞机主体",
+   "objects": [
+    "Mesh_0"
+   ]
+  }
+ ]
+}

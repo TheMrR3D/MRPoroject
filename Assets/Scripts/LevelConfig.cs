@@ -23,13 +23,16 @@ using UnityEngine;
 /// coded in EngineCourse / AircraftTutorial.
 ///
 /// Deliberately a plain POCO layer: no ScriptableObject, no inspector wiring, so an exported CSV
-/// from the online sheet can be dropped into Resources/Config and used as-is.
+/// from the online sheet can be dropped into Assets/Config and used as-is. ConfigSync mirrors it
+/// into Assets/Resources/Config so Resources.Load still works in built players.
 /// </summary>
 public static class LevelConfig
 {
     /// <summary>Group id reserved for text-only rows (no model, 模型 = key, 描述 = text).</summary>
     public const int TextGroup = 0;
 
+    /// <summary>Runtime path for Resources.Load. Must stay under a Resources folder; the file there
+    /// is a byte-identical mirror of Assets/Config/levels.csv maintained by ConfigSync.</summary>
     public const string DefaultResourcePath = "Config/levels";
     public const string ExternalFileName = "Levels/levels.csv";
 

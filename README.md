@@ -6,9 +6,10 @@
 
 ```
 Assets/           工程资源（脚本、场景、模型、材质）
+Assets/Config/    关卡配置表 levels.csv（唯一编辑源，见下方"关卡配置表"）
 ProjectSettings/  Unity 工程设置（包名、版本号、XR 配置等）
 Packages/         manifest.json / packages-lock.json
-PICO_SDK/         PICO 官方 SDK（本地包，见下方"必须改的路径"）
+PICO_SDK/         PICO 官方 SDK（本地包，见下方"PICO SDK 路径"）
 ```
 
 ## 环境要求
@@ -52,6 +53,21 @@ head -c 20 Assets/Models/Aircraft/aircraft.fbx
 也不需要改 manifest；Unity 打开工程时会自动加载该包。
 
 > `Library/`、`Logs/`、`*.csproj` 等 Unity 生成物已被 `.gitignore` 排除，会自动重建，属正常。
+
+## 关卡配置表
+
+**唯一编辑源：`Assets/Config/levels.csv`**。改关卡、步骤文案都改这一份，编辑器工具
+（`Tools → Aircraft → Level Config / Open Config CSV`、`Validate Config`）也指向这里。
+
+运行时用 `Resources.Load<TextAsset>("Config/levels")` 读取，而 Unity 规定该 API 只能读
+`Resources/` 目录下的资源（打包后同样如此）。因此 `Assets/Editor/ConfigSync.cs` 会在
+源表变化或编辑器启动时，把它**按字节镜像**到 `Assets/Resources/Config/levels.csv`：
+
+- `Assets/Config/levels.csv` → 人编辑的源表，提交到 Git
+- `Assets/Resources/Config/levels.csv` → 自动生成的运行时副本，**不要手动改**（改了会被覆盖）
+
+需要立即同步可用菜单 `Tools → Aircraft → Level Config / Sync Config To Resources`。
+两份内容不一致时以 `Assets/Config/` 为准。
 
 ## 打开与打包
 

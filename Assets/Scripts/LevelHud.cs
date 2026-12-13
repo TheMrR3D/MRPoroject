@@ -43,7 +43,7 @@ public class LevelHud : MonoBehaviour
         if (label == null) return;
         string text;
         if (director == null || director.LevelCount == 0)
-            text = "关卡配置未加载（Resources/Config/levels.csv）";
+            text = "关卡配置未加载（Assets/Config/levels.csv）";
         else
         {
             string head = "" + director.CurrentLevelTitle + "　" +

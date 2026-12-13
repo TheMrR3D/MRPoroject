@@ -6,15 +6,16 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Editor side of the table-driven level system. The CSV in Resources/Config is the single source
-/// of truth; these tools only validate it, turn FBX sub-meshes into Resources-loadable prefabs and
+/// Editor side of the table-driven level system. The CSV in Assets/Config is the single source
+/// of truth; ConfigSync mirrors it into Resources/Config so runtime loads it from there.
+/// These tools only validate the table, turn FBX sub-meshes into Resources-loadable prefabs and
 /// optionally bake a level into the open scene (a packaging optimisation, not a requirement).
 ///
 /// Menu: Tools / Aircraft / Level Config / ...
 /// </summary>
 public static class LevelConfigImporter
 {
-    const string CsvPath = "Assets/Resources/Config/levels.csv";
+    const string CsvPath = "Assets/Config/levels.csv";
     const string ModelsDir = "Assets/Resources/Models";
     const string SourceFbx = "Assets/Models/EngineV21/engine_v21.fbx";
     /// <summary>Must match LevelDirector.defaultStartOffset when baking a start-pose scene.</summary>
